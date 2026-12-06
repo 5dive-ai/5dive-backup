@@ -122,7 +122,7 @@ Fixed before release, from review of the owner's key message (DIVE-7893):
   record and two or more people paired sends nobody the key (the owner can
   read it with `5dive backup code`).
 - A partner's client server (OINOA) gets the partner's text, approved by lodar:
-  Russian, or English when the owner's Telegram language is known and is not
-  Russian. It names no platform and no provider. 5dive's own servers get the
+  ru, or English when the owner's Telegram language is known and is not
+  ru. It names no platform and no provider. 5dive's own servers get the
   same text as before.
 - Tests: OWNER ONLY and partner PICK arms; mutants m17-m19.

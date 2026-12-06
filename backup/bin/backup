@@ -523,14 +523,14 @@ _bk_channel_dir() {
 # <agent> -> which key message its owner reads: 5dive | ru | en.
 #
 # DIVE-7893 (lodar approved 2026-11-07 16:30:39Z): a PARTNER's client (OINOA)
-# never reads the platform's name, and reads Russian. A partner seat is the one
+# never reads the platform's name, and reads ru. A partner seat is the one
 # whose channel .env carries TELEGRAM_ACCOUNT_URL: the API writes the partner's
 # app link there with every token push and never for a 5dive-owned box (core's
 # DIVE-6856 _task_partner_app_url reads the same line as the partner marker).
 # The language is the `lite-lang` file the telegram plugin writes beside
 # access.json from the sender's Telegram language_code (DIVE-5306; core's
 # DIVE-6433 _gate_lang_of_dir reads it the same way). Pick rule (DIVE-7893):
-# Russian, unless that language is known and is not Russian; then English.
+# ru, unless that language is known and is not ru; then English.
 # Every 5dive-owned box gets `5dive`, the text lodar approved at 16:03:18Z.
 _bk_code_variant() {
   local d v=""
