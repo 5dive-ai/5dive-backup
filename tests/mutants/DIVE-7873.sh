@@ -43,7 +43,7 @@ m16() { sed -i 's/^        _bk_restore_skipped "\$p\/\$rel" \&\& continue$/     
 m17() { sed -i 's/^          then \[\$a.owners\[\] | tostring | select(. as \$o | \$allow | index(\$o))\]$/          then $allow/' "$F"; }
 # m18: a partner box gets the 5dive text (no partner pick) -> PICK and PARTNER, delivered red.
 m18() { sed -i "s/^  grep -qE '\^TELEGRAM_ACCOUNT_URL=.+' \"\$d\/.env\" 2>\/dev\/null || { printf 5dive; return 0; }$/  printf 5dive; return 0/" "$F"; }
-# m19: a partner owner whose language is unknown gets English, not Russian -> PICK reds.
+# m19: a partner owner whose language is unknown gets English, not ru -> PICK reds.
 m19() { sed -i 's/^  case "\${v,,}" in ""|ru\*) printf ru ;; \*) printf en ;; esac$/  case "${v,,}" in ru*) printf ru ;; *) printf en ;; esac/' "$F"; }
 # m20: the email-only default removed (the DM fires with no opt-in) -> KEY OFF arms red.
 m20() { sed -i '/FIVE_BACKUP_KEY_TELEGRAM:-0/d' backup/bin/backup; }

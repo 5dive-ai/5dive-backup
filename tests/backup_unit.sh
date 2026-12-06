@@ -482,13 +482,13 @@ chan() {
 variant() { ( source "$BIN"; REGISTRY="$TMP/w/reg.json"; BACKUP_HOME_ROOT="$H"; _bk_code_variant ava ); }
 PURL='TELEGRAM_ACCOUNT_URL=https://t.me/partner_bot/app'
 chan claude "" -;                         check "PICK: a 5dive box (no partner app link) -> the 5dive text" '[[ "$(variant)" == 5dive ]]'
-chan claude "" ru;                        check "PICK: a 5dive box whose owner writes in Russian still gets the approved 5dive text" '[[ "$(variant)" == 5dive ]]'
+chan claude "" ru;                        check "PICK: a 5dive box whose owner writes in ru still gets the approved 5dive text" '[[ "$(variant)" == 5dive ]]'
 chan claude "TELEGRAM_ACCOUNT_URL=" ru;   check "PICK: an EMPTY partner line is not a partner" '[[ "$(variant)" == 5dive ]]'
-chan claude "$PURL" -;                    check "PICK: partner, language unknown -> Russian" '[[ "$(variant)" == ru ]]'
-chan claude "$PURL" "ru";                 check "PICK: partner, ru -> Russian" '[[ "$(variant)" == ru ]]'
-chan claude "$PURL" "ru-RU";              check "PICK: partner, ru-RU -> Russian" '[[ "$(variant)" == ru ]]'
+chan claude "$PURL" -;                    check "PICK: partner, language unknown -> ru" '[[ "$(variant)" == ru ]]'
+chan claude "$PURL" "ru";                 check "PICK: partner, ru -> ru" '[[ "$(variant)" == ru ]]'
+chan claude "$PURL" "ru-RU";              check "PICK: partner, ru-RU -> ru" '[[ "$(variant)" == ru ]]'
 chan claude "$PURL" "en";                 check "PICK: partner, en -> English" '[[ "$(variant)" == en ]]'
-chan claude "$PURL" "sr";                 check "PICK: partner, sr (known, not Russian) -> English" '[[ "$(variant)" == en ]]'
+chan claude "$PURL" "sr";                 check "PICK: partner, sr (known, not ru) -> English" '[[ "$(variant)" == en ]]'
 chan codex "$PURL" "en";                  check "PICK: a codex seat: its channel dir is read too" '[[ "$(variant)" == en ]]'
 chan antigravity "$PURL" -;               check "PICK: an antigravity seat: its channel dir (.gemini) is read too" '[[ "$(variant)" == ru ]]'
 # Through the whole delivery, on a partner box and on ours.
@@ -497,7 +497,7 @@ dm_text() { : >"$TMP/tg"; ( source "$BIN"; BACKUP_5DIVE_BIN="$TMP/w/fake5dive"; 
   _bk_owner_dm ABCDEFGHJKLMNPQRSTUVWXYZ2345 ) >/dev/null 2>&1; cat "$TMP/tg"; }
 fake5dive_access '{"allowFrom":["111"],"owners":["111"]}'
 KP=$( source "$BIN"; _bk_code_pretty ABCDEFGHJKLMNPQRSTUVWXYZ2345 )
-chan claude "$PURL" -;   check "PARTNER, delivered: the owner reads the Russian text with the key" '[[ "$(dm_text)" == "$(sed "s/XXXX-XXXX-…/$KP/" "$TMP/w/q.ru")" ]]'
+chan claude "$PURL" -;   check "PARTNER, delivered: the owner reads the Cyrillic text with the key" '[[ "$(dm_text)" == "$(sed "s/XXXX-XXXX-…/$KP/" "$TMP/w/q.ru")" ]]'
 chan claude "$PURL" en;  check "PARTNER, delivered: an English-speaking owner reads the English text" '[[ "$(dm_text)" == "$(sed "s/XXXX-XXXX-…/$KP/" "$TMP/w/q.en")" ]]'
 chan claude "" -;        check "5DIVE BOX, delivered: unchanged, the 5dive text with the key" '[[ "$(dm_text)" == "$(sed "s/XXXX-XXXX-…/$KP/" "$TMP/w/q.5dive")" ]]'
 check "NO CORE INTERNALS: the plugin calls none of core's in-process functions" '! grep -nE "_mirror_send|_task_agent_channel|TASK_CH_|_disk_alarm_deliver\(" "$BIN" | grep -v "^[0-9]*:#"'
@@ -724,7 +724,7 @@ check "APP: no key -> a JSON not-found error (rc 4), no code" '[[ $(rc) == 4 ]] 
 boxv() { ( source "$BIN"; REGISTRY="$TMP/w/reg.json"; BACKUP_HOME_ROOT="$H"; _bk_box_variant ); }
 warnv() { ( source "$BIN"; _bk_code_warning "$1" ); }
 chan claude "" -;      check "APP: a 5dive box -> the 5dive variant" '[[ "$(boxv)" == 5dive ]]'
-chan claude "$PURL" -; check "APP: a partner box -> Russian" '[[ "$(boxv)" == ru ]]'
+chan claude "$PURL" -; check "APP: a partner box -> ru" '[[ "$(boxv)" == ru ]]'
 chan codex "$PURL" en; check "APP: a partner box, English owner -> English" '[[ "$(boxv)" == en ]]'
 check "APP: each warning is the approved text's last paragraph, word for word" '[[ "$(warnv 5dive)" == "$(tail -n 1 "$TMP/q.5dive")" && "$(warnv ru)" == "$(tail -n 1 "$TMP/q.ru")" && "$(warnv en)" == "$(tail -n 1 "$TMP/q.en")" ]]'
 
