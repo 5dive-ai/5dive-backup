@@ -208,6 +208,7 @@ check "run: no storage -> the error names the HTTP status and the API's code, ne
 # --- run -------------------------------------------------------------------------
 reset; ( cmd_backup enable ) >/dev/null 2>&1; K=$(code_on_box); : >"$TMP/curl.body"; : >"$TMP/curl.argv"; run run
 check "run: re-enrols first (the credential lives 36 h)" '[[ $(grep -c "/enroll" "$TMP/curl.argv") -ge 1 ]]'
+check "run: an API call retries a blip (http 000 / 5xx), not one shot" '[[ $(grep "/enroll" "$TMP/curl.argv" | grep -c -- "--retry 2 --retry-delay 15 --retry-connrefused") -ge 1 ]]'
 check "run: ok, snapshot recorded in status.json" '[[ $(rc) == 0 ]] && jq -e ".ok == true and .snapshot == \"abc123\"" "$FIVE_BACKUP_STATE/status.json" >/dev/null'
 check "run: reported ok to the API with the snapshot" 'grep -q "\"ok\":true" "$TMP/curl.body" && grep -q abc123 "$TMP/curl.body"'
 check "run: caches and the key dir are excluded" 'grep -q -- "--exclude node_modules" "$TMP/restic.argv" && grep -q -- "--exclude /etc/5dive/backup" "$TMP/restic.argv"'

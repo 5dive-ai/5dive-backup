@@ -370,7 +370,10 @@ _bk_api() {   # <method> <path> [json body]  — body on stdout, sets BK_HTTP
   local tok out; BK_HTTP=""
   tok=$(_bk_box_token) || { BK_HTTP=000; return 1; }
   out=$(mktemp) || return 1
+  # A box that cannot reach the API for a moment (http 000) or meets a passing 5xx tries again
+  # rather than missing that night's backup. 4xx answers are final.
   BK_HTTP=$(printf 'authorization: Bearer %s\n' "$tok" | curl -sS -o "$out" -w '%{http_code}' --max-time 60 \
+    --retry 2 --retry-delay 15 --retry-connrefused \
     -X "$1" -H @- -H 'content-type: application/json' ${3:+--data "$3"} "$(five_api_base)/server/backup$2" 2>/dev/null) || BK_HTTP=${BK_HTTP:-000}
   cat "$out"; rm -f "$out"
   [[ "$BK_HTTP" == 2* ]]
