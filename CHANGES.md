@@ -1,5 +1,13 @@
 # Changes
 
+## 1.1.6 — 2026-12-14 (a nightly backup lost to one network blip)
+
+- The box's calls to the 5dive API (storage, report) now try up to three
+  times, 15 s apart, when the API cannot be reached or answers 5xx. One box
+  missed a night on 2026-12-14 because its single storage request never
+  arrived (`http 000`), while its report a moment later did. A 4xx is still
+  final.
+
 ## 1.1.5 — 2026-11-23 (DIVE-9129, a failed enrol said "http ?")
 
 - When the 5dive API gives a box no backup storage, the run's error now names
